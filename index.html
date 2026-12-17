@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yaprak Home: pastel, ko‘rpa va gilam, optom va donaga</title>
+<meta name="description" content="Yaprak Home onlayn do‘koni namunasi: pastel, ko‘rpa, adyol va gilam, optom va dona narxlari bilan.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d5763">
+<meta property="og:title" content="Yaprak Home">
+<meta property="og:description" content="Pastel, ko‘rpa va gilam. Optom va donaga.">
+<meta property="og:url" content="https://localconsole.github.io/yapraq/">
+<meta property="og:image" content="https://localconsole.github.io/yapraq/assets/img/share.jpg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/img/momiq-0.webp" as="image">
+<link rel="stylesheet" href="assets/font/font.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20C3 10 9 3 21 3c0 12-7 18-17 17Zm0 0L15 9"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Zm4 0V7a3 3 0 0 1 6 0v1"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Zm0-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6 3h3l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v3a3 3 0 0 1-3 3C10 21 3 14 3 6a3 3 0 0 1 3-3Z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 4 3 11l6 3M21 4l-3 16-9-6M21 4 9 14v6l3-4"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="Yaprak Home"><svg class="ic"><use href="#i-leaf"/></svg><span>yaprak<br>home</span></a>
+  <nav class="links" data-ta="menu"><a href="#katalog" data-t="catalog"></a><a href="#dokonlar" data-t="shops"></a></nav>
+  <div class="langs" role="group" data-ta="lang"><i class="thumb"></i>
+    <button data-lang="uz">O‘z</button><button data-lang="cyr">Ўз</button><button data-lang="ru">Ру</button><button data-lang="en">En</button></div>
+  <button class="bag" data-open="cart"><svg class="ic"><use href="#i-bag"/></svg><span data-t="cart"></span><b class="cnt" hidden></b></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="bed"><img id="heroImg" src="assets/img/momiq-0.webp" alt="" width="800" height="800"><canvas id="heroCv" aria-hidden="true"></canvas></div>
+    <div class="hero-in">
+      <h1 data-t="h1"></h1>
+      <div class="buy">
+        <p class="pick"><span id="heroName"></span> <b id="heroColor" aria-live="polite"></b></p>
+        <div class="sw" id="heroSw" role="group" data-ta="pick"></div>
+        <div class="line"><p class="price" id="heroPrice"></p><button class="btn" id="heroAdd"><svg class="ic"><use href="#i-plus"/></svg><span data-t="add"></span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat" id="katalog">
+    <div class="bar">
+      <h2 data-t="catalog"></h2>
+      <div class="mode" role="group"><i class="thumb"></i><button data-mode="0" data-t="dona"></button><button data-mode="1" data-t="optom"></button></div>
+      <p class="hint" id="modeHint" aria-live="polite"></p>
+      <label class="find"><svg class="ic"><use href="#i-find"/></svg><input id="q" type="search" autocomplete="off" data-tp="search"></label>
+      <div class="chips" id="chips" role="group" data-ta="catalog"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="none" id="none" data-t="none" hidden></p>
+  </section>
+
+  <section class="visit" id="dokonlar">
+    <h2 data-t="visit"></h2>
+    <p class="lead"><span data-t="hours"></span><br><span data-t="deliv"></span></p>
+    <ul class="shops" id="shops"></ul>
+    <div class="calls"><h3 data-t="call"></h3><div id="calls"></div></div>
+  </section>
+</main>
+<footer><p data-t="demo"></p></footer>
+
+<nav class="tabs" data-ta="menu">
+  <a href="#katalog"><svg class="ic"><use href="#i-grid"/></svg><span data-t="catalog"></span></a>
+  <button data-open="cart"><svg class="ic"><use href="#i-bag"/></svg><span data-t="cart"></span><b class="cnt" hidden></b></button>
+  <a href="#dokonlar"><svg class="ic"><use href="#i-pin"/></svg><span data-t="shops"></span></a>
+</nav>
+
+<dialog id="prod" aria-labelledby="pName"><div class="sheet">
+  <button class="x" data-close data-ta="close"><svg class="ic"><use href="#i-x"/></svg></button>
+  <div class="pic"><img id="pImg" alt=""><canvas id="pCv" aria-hidden="true"></canvas></div>
+  <div class="info">
+    <h2 id="pName"></h2><p class="pick" id="pColor" aria-live="polite"></p>
+    <div class="sw" id="pSw" role="group" data-ta="pick"></div>
+    <div class="sizes" id="pSizes" role="group" data-ta="size"></div>
+    <dl id="pSpec"></dl>
+    <div class="line foot"><p class="price" id="pPrice"></p><button class="btn" id="pAdd"><svg class="ic"><use href="#i-plus"/></svg><span data-t="add"></span></button></div>
+  </div>
+</div></dialog>
+
+<dialog id="cart" aria-labelledby="cTitle"><div class="sheet">
+  <button class="x" data-close data-ta="close"><svg class="ic"><use href="#i-x"/></svg></button>
+  <h2 id="cTitle" data-t="cart"></h2>
+  <div id="cBody"></div>
+</div></dialog>
+<p class="sr" id="say" role="status"></p>
+<script src="assets/data.js"></script>
+<script src="assets/mato.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
