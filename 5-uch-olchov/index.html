@@ -47,6 +47,8 @@
 document.documentElement.classList.add('js');
 const { $, $$, t, L, esc, ic, pic, money, name, color, size, calm } = Y; const D3 = ['momiq', 'velvet', 'adyol', 'bulut', 'gilam', 'shuba', 'turk', 'gul', 'barashka'], s = { id: 'momiq', v: 0, z: 0, cat: 'all' }; let S3 = null;
 Y.matn({ again: ['Yana tashlash', 'Бросить ещё раз', 'Drop it again'], tL: ['Chapga burish', 'Повернуть влево', 'Turn left'], tR: ['O‘ngga burish', 'Повернуть вправо', 'Turn right'], see3: ['3D da ko‘rish', 'Смотреть в 3D', 'View in 3D'], sc: ['{x}, 3D ko‘rinishi', '{x}, вид в 3D', '{x}, 3D view'] });
+// Naqshning haqiqiy kattaligi (suratdan): yozuvli va bitta katta gulli matolarda 1, aks holda yozuv ko'zguda teskari chiqadi
+const NAQSH = { momiq: 1.3, velvet: 1.5, bulut: 1.5, shuba: 1.5, turk: 1.6, barashka: 1.6 }, YOZUV = ['momiq-5', 'momiq-6'];
 const SHORT = { momiq: ['Momiq', 'Мягкий', 'Fluffy'], velvet: ['Velvet', 'Велюр', 'Velvet'], adyol: ['Adyol', 'Плед', 'Blanket'], bulut: ['Bulut', 'Облако', 'Cloud'], gilam: ['Gilam', 'Ковёр', 'Rug'], shuba: ['Shuba', 'Шуба', 'Shuba'], turk: ['Mex', 'Мех', 'Fur'], gul: ['Kashta gul', 'Вышивка', 'Embroidery'], barashka: ['Barashka', 'Барашка', 'Sherpa'] };
 for (const [k, v] of Object.entries(SHORT)) Y.matn({ ['n_' + k]: v });
 const dark = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), l = (c[0] * .3 + c[1] * .59 + c[2] * .11), k = Math.min(1, 92 / (l || 1)); return `rgb(${c.map((x) => Math.round(x * k)).join()})`; };
@@ -58,7 +60,7 @@ function panel() {
 function type() { const w = t('n_' + s.id), n = Math.max(w.length, 5); $('#big').style.fontSize = `min(${Math.round(118 / n)}vw, 34vh)`; $('#big').innerHTML = [...w].map((c, i) => `<span style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join(''); }
 function show(word) {
   const p = Y.byId(s.id); document.documentElement.style.setProperty('--m', dark(p.v[s.v][2])); if (word) type(); panel(); $('#fb').src = pic(s.id, s.v);
-  const m = /([\d,]+) × ([\d,]+)/.exec(p.s[s.z][0]), n = (x) => +x.replace(',', '.'); S3?.show({ kind: s.id === 'gilam' ? 'rug' : 'bed', url: `../assets/mato3d/${s.id}-${s.v}.webp`, w: m ? n(m[1]) : 1, l: m ? n(m[2]) : 3, set: s.id === 'momiq' || s.id === 'gul', fur: ['bulut', 'shuba', 'turk', 'barashka'].includes(s.id) });
+  const m = /([\d,]+) × ([\d,]+)/.exec(p.s[s.z][0]), n = (x) => +x.replace(',', '.'); S3?.show({ kind: s.id === 'gilam' ? 'rug' : 'bed', url: `../assets/mato3d/${s.id}-${s.v}.webp`, w: m ? n(m[1]) : 1, l: m ? n(m[2]) : 3, v: s.v, k: YOZUV.includes(`${s.id}-${s.v}`) ? 1 : NAQSH[s.id] || 1, gul: s.id === 'gul', set: s.id === 'momiq' || s.id === 'gul', fur: ['bulut', 'shuba', 'turk', 'barashka'].includes(s.id) });
 }
 const io = new IntersectionObserver((a) => a.forEach((e) => { if (e.isIntersecting) { e.target.style.transitionDelay = `${([...e.target.parentNode.children].indexOf(e.target) % 4) * 70}ms`; e.target.classList.add('v'); setTimeout(() => { e.target.style.transitionDelay = ''; }, 900); io.unobserve(e.target); } }), { rootMargin: '0px 0px 60px 0px' });
 function grid() {
@@ -77,6 +79,6 @@ document.addEventListener('click', (e) => { const b = e.target.closest('button')
   if (d.id && b.closest('#pick')) { go(d.id); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); } else if (d.vv) { s.v = +d.vv; show(); $(`#pan [data-vv="${d.vv}"]`).focus({ preventScroll: true }); } else if (d.zz) { s.z = +d.zz; show(); $(`#pan [data-zz="${d.zz}"]`).focus({ preventScroll: true }); } else if (d.c) { s.cat = d.c; grid(); } else if (d.d3) { go(d.d3); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); }
   else if (b.id === 'put') Y.add(s.id, s.v, s.z, b); else if (b.id === 'ts') S3?.toss(); else if (b.id === 'tl') S3?.turn(-.5); else if (b.id === 'tr') S3?.turn(.5); });
 Y.start(); show(true);
-import('./sahna.js').then((m) => { S3 = m.sahna($('#c'), calm); show(); }).catch((e) => { console.warn('3D', e); $('#stage').classList.add('no3d'); });
+import('./sahna.js?v=2').then((m) => { S3 = m.sahna($('#c'), calm); show(); }).catch((e) => { console.warn('3D', e); $('#stage').classList.add('no3d'); });
 </script>
 </body></html>
