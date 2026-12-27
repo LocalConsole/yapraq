@@ -1,8 +1,8 @@
 // Narxlar so'mda. d = donaga, o = optom. `oq: 1` = optom narx namuna (kanalda e'lon qilinmagan), do'kon egasi tasdiqlashi kerak.
 const CONFIG = {
-  tg: 'yaprak_homee',
+  tg: 'yaprak_homee', tgDeliv: 'yaprak_1414', ch: 'yaprak_home', ig: 'yaprak_home_',
   optomMin: 5, // namuna: nechta tovardan optom narx boshlanadi
-  phones: [['Doniyor', '+998 99 085 05 00'], ['Hojimurod', '+998 95 805 25 25'], ['', '+998 95 805 13 13'], ['', '+998 95 805 18 18']],
+  phones: [['Doniyor', '+998 99 085 05 00'], ['Hojimurod', '+998 95 805 25 25'], ['Zarina', '+998 95 805 14 14'], ['', '+998 95 805 13 13'], ['', '+998 95 805 18 18']],
   shops: [['Ippodrom, Qo‘qon bozori', '19/9-do‘kon', 'Ипподром, рынок Коканд', 'магазин 19/9'], ['Qoratosh', '5B', 'Караташ', '5B'], ['Chig‘atoy', 'Nurafshon 7', 'Чигатай', 'Нурафшон 7']],
 };
 

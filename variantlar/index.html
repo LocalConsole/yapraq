@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yaprak Home: pastel, ko‘rpa va gilam, optom va donaga</title>
+<meta name="description" content="Pastel, ko‘rpa, adyol va gilam optom va donaga. Toshkent, Ippodrom, Qoratosh, Chig‘atoy. O‘zbekiston bo‘ylab yetkazib beramiz.">
+<meta property="og:title" content="Yaprak Home"><meta property="og:description" content="Pastel, ko‘rpa va gilam. Optom va donaga"><meta property="og:image" content="https://localconsole.github.io/yapraq/assets/img/share.jpg">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/font2/manrope.css"><link rel="stylesheet" href="../assets/asos.css">
+<style>
+:root{--bg:#fff;--fg:#17201b;--mut:#5d6a63;--line:#dfe5e1;--soft:#f1f5f2;--ac:#0f6b46;--acf:#fff;--r:20px;--ff:Manrope,system-ui,sans-serif}.w{width:min(1200px,100% - 48px);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;min-height:76px}.logo{font-weight:800;font-size:22px;color:var(--ac);letter-spacing:-.03em}h1{font-size:clamp(32px,4.6vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.06;margin:40px 0 14px}.l{color:var(--mut);font-size:18px;max-width:52ch}
+a.v{display:grid;grid-template-columns:1fr 1.7fr;gap:48px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}main{padding-bottom:70px}ul{margin-top:52px}a.v h2{font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.1}a.v p{color:var(--mut);margin:12px 0 22px;font-size:17px}.im{display:grid;grid-template-columns:1fr 21.5%;gap:14px;align-items:end}.im img{width:100%;border-radius:14px;border:1px solid var(--line);transition:transform .35s}.im img+img{border-radius:12px}a.v:hover .im img{transform:translateY(-6px)}a.v:hover .y-btn{filter:brightness(1.15)}
+@media(max-width:800px){.w{width:calc(100% - 32px)}a.v{grid-template-columns:1fr;gap:22px;padding:32px 0}.im{order:-1}h1{margin-top:20px}ul{margin-top:32px}}
+</style></head><body>
+<div class="w"><header><b class="logo">Yaprak Home</b><div data-slot="til"></div></header><main id="katalog"><h1 data-t="vH"></h1><p class="l" data-t="vP"></p><ul id="l"></ul></main></div>
+<script src="../assets/data.js"></script><script src="../assets/asos.js"></script>
+<script>
+Y.matn({ vH: ['Bitta do‘kon, beshta ko‘rinish', 'Один магазин, пять вариантов сайта', 'One shop, five website designs'], vP: ['Hammasida tovarlar, narxlar, buyurtma va aloqa bir xil. Yoqqanini tanlang.', 'Товары, цены, заказ и контакты везде одинаковые. Выберите, какой нравится.', 'Products, prices, ordering and contacts are the same everywhere. Pick the one you like.'], vO: ['Saytni ochish', 'Открыть сайт', 'Open the site'],
+v1: ['Sokin', 'Спокойный', 'Quiet'], w1: ['Oq fon va oddiy ro‘yxat. Hech narsa chalg‘itmaydi.', 'Белый фон и простой список. Ничего не отвлекает.', 'White background and a simple list. Nothing distracts.'],
+v2: ['Bozor', 'Маркет', 'Market'], w2: ['Odatiy internet-do‘kon: qidiruv, bo‘limlar, dona va optom narxlar.', 'Привычный интернет-магазин: поиск, разделы, розница и опт.', 'A familiar online store: search, categories, retail and wholesale.'],
+v3: ['Taxmon', 'Тахмон', 'Taxmon'], w3: ['Tovarlar taxlam bo‘lib turadi. Bosilgani yoyiladi, sahifa rangi ham o‘zgaradi.', 'Товары лежат стопкой. Нажатый разворачивается, и меняется цвет страницы.', 'Items lie in a stack. Tap one and it unfolds, and the page changes color.'],
+v4: ['Uyim', 'Мой дом', 'My home'], w4: ['Iliq jurnal uslubida: qishga, kelinga, sovg‘aga.', 'Тёплый стиль журнала: на зиму, невесте, в подарок.', 'A warm magazine style: for winter, for the bride, for a gift.'],
+v5: ['3D xona', '3D-комната', '3D room'], w5: ['Tanlangan mato karavotga tushadi, gilam polga yoyiladi.', 'Выбранная ткань падает на кровать, ковёр раскатывается по полу.', 'The chosen fabric falls onto the bed, the rug rolls out on the floor.'] });
+document.addEventListener('y:lang', () => { document.getElementById('l').innerHTML = ['1-sokin', '2-bozor', '3-taxmon', '4-uyim', '5-uch-olchov'].map((u, i) => `<li><a class="v" href="../${u}/"><div><h2>${i + 1}. ${Y.t('v' + (i + 1))}</h2><p>${Y.t('w' + (i + 1))}</p><span class="y-btn">${Y.t('vO')}</span></div><div class="im"><img src="${u}-1440.webp" width="960" height="600" alt=""><img src="${u}-390.webp" width="300" height="649" alt=""></div></a></li>`).join(''); });
+Y.start();
+</script></body></html>

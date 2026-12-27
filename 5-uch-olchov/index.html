@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yaprak Home: pastel, ko‘rpa va gilam, optom va donaga</title>
+<meta name="description" content="Pastel, ko‘rpa, adyol va gilam optom va donaga. Toshkent, Ippodrom, Qoratosh, Chig‘atoy. O‘zbekiston bo‘ylab yetkazib beramiz.">
+<meta property="og:title" content="Yaprak Home"><meta property="og:description" content="Pastel, ko‘rpa va gilam. Optom va donaga"><meta property="og:image" content="https://localconsole.github.io/yapraq/assets/img/share.jpg">
+<meta name="theme-color" content="#e9e3d9"><link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/font/font.css"><link rel="stylesheet" href="../assets/asos.css">
+<style>
+@property --m{syntax:'<color>';inherits:true;initial-value:#0d5763}
+:root{--m:#0d5763;--bg:color-mix(in oklab,var(--m) 20%,#f3eee6);--fg:#1b1714;--card:#fff;--mut:#5b534c;--line:#0002;--soft:#0000000d;--ac:var(--m);--acf:#fff;--r:24px;--rs:12px;--rb:99px;--ff:Onest,system-ui,sans-serif;--fd:Unbounded,Onest,sans-serif;transition:--m .8s}
+.y-d{--bg:#fff;--soft:#f3f0ec;--line:#ddd6ce}
+.w{width:min(1360px,100% - 64px);margin-inline:auto}
+.stage{position:relative;height:100svh;min-height:680px;overflow:hidden}
+.top{position:absolute;z-index:4;left:0;right:0}.top .w{display:flex;align-items:center;gap:18px;min-height:84px}.logo{font-family:var(--fd);font-weight:700;font-size:19px;margin-right:auto;white-space:nowrap}.bag{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:99px;background:var(--fg);color:#fff;font-weight:600}[data-count]{background:#fff;color:var(--fg);border-radius:99px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:14px;padding:0 7px}
+.bagf{position:fixed;z-index:6;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));min-height:56px;box-shadow:0 10px 30px #0004;translate:0 150%;transition:translate .35s}.bagf.on{translate:0}
+.big{position:absolute;left:0;right:0;top:92px;text-align:center;font-family:var(--fd);font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--m);white-space:nowrap;pointer-events:none}.big span{display:inline-block;animation:up .7s backwards cubic-bezier(.2,1.1,.3,1);animation-delay:calc(var(--i)*28ms)}@keyframes up{from{transform:translateY(70%) scaleY(1.7);opacity:0}}
+#c{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#c:active{cursor:grabbing}.no3d #c,.no3d .hint{display:none}.fb{display:none}.no3d .fb{display:block;position:absolute;right:6%;top:24%;width:min(46%,560px);height:58%;object-fit:cover;border-radius:24px}
+.pan{position:absolute;z-index:3;left:max(32px,calc(50% - 680px));bottom:136px;width:330px;display:grid;gap:14px}.pan h1{font-size:0;position:absolute}.pan .nm{font-size:23px;font-weight:600;line-height:1.2}.pan .pr{font-family:var(--fd);font-weight:700;font-size:27px;letter-spacing:-.03em}.pan small{color:var(--mut);font-size:15px;display:block}.pan .y-btn{justify-self:start}
+.hint{position:absolute;z-index:3;right:max(32px,calc(50% - 680px));bottom:136px;display:flex;gap:8px}.hint button{min-width:48px;height:48px;border-radius:99px;background:#fffc;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;font-weight:600;transition:background .2s,transform .15s}.hint button:hover{background:#fff}.hint button:active{transform:scale(.95)}.hint #ts [data-ic]{display:none}.hint button:first-child .ic{transform:rotate(180deg)}
+.pick{position:absolute;z-index:3;left:0;right:0;bottom:22px}.pick .w{display:flex;gap:10px;overflow:auto;scrollbar-width:none;padding:6px 4px}.pick button{flex:1 0 118px;display:flex;align-items:center;gap:10px;background:#fff9;border-radius:16px;padding:7px 12px 7px 7px;font-size:14.5px;font-weight:600;line-height:1.2;min-height:66px;transition:background .25s,transform .25s}.pick button:hover{transform:translateY(-3px);background:#fff}.pick button[aria-pressed=true]{background:var(--fg);color:#fff}.pick img{width:52px;height:52px;border-radius:11px;object-fit:cover;flex:none}
+.rib{padding:70px 0 40px;overflow:hidden}.rib p{white-space:nowrap;font-family:var(--fd);font-weight:800;font-size:clamp(44px,8.5vw,132px);line-height:1.12;letter-spacing:-.05em;will-change:transform}.rib span{background:var(--u) center/420px;-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:.35em}
+.cat{padding:50px 0 100px}.cat h2,.how h2,.con h2{font-size:clamp(30px,4.2vw,58px);font-weight:700;letter-spacing:-.045em;line-height:1.05}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}.chips button{min-height:46px;padding:0 20px;border-radius:99px;background:#fff9;font-weight:600}.chips [aria-pressed=true]{background:var(--fg);color:#fff}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;perspective:1600px}.c{position:relative;background:#fff;border-radius:24px;padding:10px 10px 18px;transition:transform .7s cubic-bezier(.2,1.1,.3,1),opacity .5s,box-shadow .3s}.js .c:not(.v){transform:rotateX(38deg) translateY(90px);opacity:0}.c.v:hover{transform:translateY(-6px);box-shadow:0 20px 40px #0002;transition-duration:.3s}.c .ph{border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#eee}.c img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.c:hover img{transform:scale(1.04)}.c h3{overflow-wrap:anywhere;font-family:var(--ff);font-size:18px;font-weight:600;line-height:1.25;margin:14px 8px 6px}.c h3 button::after{content:"";position:absolute;inset:0}.c p{margin:0 8px;font-weight:600}.c p small{display:block;font-weight:400;color:var(--mut);font-size:14.5px}.c .see{position:absolute;z-index:1;left:20px;top:20px;background:#fff;border-radius:99px;min-height:44px;padding:0 15px;font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:7px}.c .see:hover{background:var(--fg);color:#fff}
+.how{background:var(--fg);color:#fff;padding:100px 0}.how ol{counter-reset:n;margin-top:40px}.how li{counter-increment:n;display:grid;grid-template-columns:1fr 3fr;align-items:center;border-top:1px solid #fff3;padding:16px 0;font-size:clamp(18px,2vw,27px);line-height:1.25;transition:padding .35s}.how li:hover{padding-left:26px}.how li::before{content:counter(n);font-family:var(--fd);font-weight:800;font-size:clamp(50px,7vw,104px);line-height:1;letter-spacing:-.06em}
+.con{padding:100px 0 70px}.con>.w>p{margin:14px 0 34px;color:var(--mut)}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cols>div{background:#fff9;border-radius:24px;padding:26px}.cols h3{font-size:18px;font-weight:700;margin-bottom:12px;letter-spacing:-.02em}.cols li a{padding:9px 0;transition:transform .2s}.cols li a:hover{transform:translateX(6px)}footer{padding:0 0 100px;color:var(--mut);font-size:14px}
+@media(max-width:1100px){.g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.w{width:calc(100% - 32px)}.top .w{gap:6px;min-height:72px}.logo{font-size:15.5px}.top .bag{padding:0 14px}.top .bag [data-t]{display:none}.big{top:78px}.stage{min-height:620px}.pan{left:16px;right:16px;width:auto;bottom:104px;grid-template-columns:1fr auto;gap:8px 14px;align-items:end}.pan .y-sw{grid-column:1/-1;flex-wrap:nowrap;overflow:auto;padding:4px;margin:-4px;scrollbar-width:none}.pan .y-sw button{width:44px;height:44px;flex:none}.pan .y-sz{grid-column:1/-1;flex-wrap:nowrap;overflow:auto;scrollbar-width:none}.pan .y-sz button{flex:none}.pan .nm{font-size:18px}.pan .pr{font-size:21px}.pan small{font-size:14px}.pan .y-btn{padding:10px 18px}.hint{top:174px;bottom:auto;right:auto;left:16px}.hint button{padding:0;width:48px}.hint button span:not([data-ic]){display:none}.hint #ts [data-ic]{display:block}.pick{bottom:calc(14px + env(safe-area-inset-bottom))}.pick button{flex:0 0 auto;max-width:180px}.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.c{border-radius:18px;padding:7px 7px 14px}.c .ph{border-radius:12px}.c h3{font-size:16px;margin-inline:5px}.c p{margin-inline:5px;font-size:15px}.c .see{left:13px;top:13px;padding:0 12px}.cols{grid-template-columns:1fr}.how,.con{padding:70px 0}.how li{grid-template-columns:76px 1fr}.no3d .fb{left:16px;right:16px;width:auto;top:130px;height:38%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#katalog" data-t="skip"></a>
+<header class="top"><div class="w"><a class="logo" href="#">Yaprak Home</a><div data-slot="til"></div><button class="bag" data-y-cart data-ta="cart"><span data-ic="bag"></span><span data-t="cart"></span><span data-count></span></button></div></header>
+<main>
+<section class="stage" id="stage"><div class="big" id="big" aria-hidden="true"></div><img class="fb" id="fb" src="../assets/img/momiq-0.webp" alt=""><canvas id="c" role="img"></canvas>
+<div class="pan" id="pan"></div><div class="hint"><button id="tl" data-ta="tL"><span data-ic="go"></span></button><button id="ts" data-ta="again"><span data-t="again"></span><span data-ic="redo"></span></button><button id="tr" data-ta="tR"><span data-ic="go"></span></button></div><div class="pick"><div class="w" id="pick"></div></div></section>
+<section class="rib" aria-hidden="true" id="rib"></section>
+<section class="cat" id="katalog"><div class="w"><h2 data-t="catalog"></h2><div class="chips" id="chips"></div><div class="g" id="g"></div></div></section>
+<section class="how" id="buyurtma"><div class="w"><h2 data-t="how"></h2><ol data-slot="qadam"></ol></div></section>
+<section class="con" id="aloqa"><div class="w"><h2 data-t="visit"></h2><p><span data-t="hours"></span>. <span data-t="deliv"></span>.</p><div class="cols"><div><h3 data-t="shops"></h3><ul data-slot="manzil"></ul></div><div><h3 data-t="call"></h3><ul data-slot="telefon"></ul></div><div><h3 data-t="contact"></h3><ul data-slot="aloqa"></ul></div></div></div></section>
+</main>
+<footer><div class="w" data-t="demo"></div></footer>
+<button class="bag bagf" data-y-cart data-ta="cart"><span data-ic="bag"></span><span data-t="cart"></span><span data-count></span></button>
+<script src="../assets/data.js"></script><script src="../assets/asos.js"></script>
+<script>
+document.documentElement.classList.add('js');
+const { $, $$, t, L, esc, ic, pic, money, name, color, size, calm } = Y; const D3 = ['momiq', 'velvet', 'adyol', 'bulut', 'gilam', 'shuba', 'turk', 'gul', 'barashka'], s = { id: 'momiq', v: 0, z: 0, cat: 'all' }; let S3 = null;
+Y.matn({ again: ['Yana tashlash', 'Бросить ещё раз', 'Drop it again'], tL: ['Chapga burish', 'Повернуть влево', 'Turn left'], tR: ['O‘ngga burish', 'Повернуть вправо', 'Turn right'], see3: ['3D da ko‘rish', 'Смотреть в 3D', 'View in 3D'], sc: ['{x}, 3D ko‘rinishi', '{x}, вид в 3D', '{x}, 3D view'] });
+const SHORT = { momiq: ['Momiq', 'Мягкий', 'Fluffy'], velvet: ['Velvet', 'Велюр', 'Velvet'], adyol: ['Adyol', 'Плед', 'Blanket'], bulut: ['Bulut', 'Облако', 'Cloud'], gilam: ['Gilam', 'Ковёр', 'Rug'], shuba: ['Shuba', 'Шуба', 'Shuba'], turk: ['Mex', 'Мех', 'Fur'], gul: ['Kashta gul', 'Вышивка', 'Embroidery'], barashka: ['Barashka', 'Барашка', 'Sherpa'] };
+for (const [k, v] of Object.entries(SHORT)) Y.matn({ ['n_' + k]: v });
+const dark = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), l = (c[0] * .3 + c[1] * .59 + c[2] * .11), k = Math.min(1, 92 / (l || 1)); return `rgb(${c.map((x) => Math.round(x * k)).join()})`; };
+function panel() {
+  const p = Y.byId(s.id), z = p.s[s.z];
+  $('#pan').innerHTML = `<h1>${t('h1')}</h1><div class="y-sw">${Y.swatches(p, s.v, 'data-vv')}</div>${p.s.length > 1 ? `<div class="y-sz">${p.s.map((_, i) => `<button data-zz="${i}" aria-pressed="${i === s.z}">${esc(size(p, i))}</button>`).join('')}</div>` : ''}<div><p class="nm">${esc(name(p))}</p><small>${esc(color(p, s.v))}${p.s.length > 1 ? '' : ', ' + esc(size(p, 0))}</small><p class="pr">${money(z[2])}</p></div><button class="y-btn" id="put">${ic('bag')}${t('add')}</button>`;
+  $$('#pick button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === s.id)); $('#c').setAttribute('aria-label', t('sc', { x: name(p) }));
+}
+function type() { const w = t('n_' + s.id), n = Math.max(w.length, 5); $('#big').style.fontSize = `min(${Math.round(118 / n)}vw, 34vh)`; $('#big').innerHTML = [...w].map((c, i) => `<span style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join(''); }
+function show(word) {
+  const p = Y.byId(s.id); document.documentElement.style.setProperty('--m', dark(p.v[s.v][2])); if (word) type(); panel(); $('#fb').src = pic(s.id, s.v);
+  const m = /([\d,]+) × ([\d,]+)/.exec(p.s[s.z][0]), n = (x) => +x.replace(',', '.'); S3?.show({ kind: s.id === 'gilam' ? 'rug' : 'bed', url: `../assets/mato3d/${s.id}-${s.v}.webp`, w: m ? n(m[1]) : 1, l: m ? n(m[2]) : 3, set: s.id === 'momiq' || s.id === 'gul', fur: ['bulut', 'shuba', 'turk', 'barashka'].includes(s.id) });
+}
+const io = new IntersectionObserver((a) => a.forEach((e) => { if (e.isIntersecting) { e.target.style.transitionDelay = `${([...e.target.parentNode.children].indexOf(e.target) % 4) * 70}ms`; e.target.classList.add('v'); setTimeout(() => { e.target.style.transitionDelay = ''; }, 900); io.unobserve(e.target); } }), { rootMargin: '0px 0px 60px 0px' });
+function grid() {
+  $('#g').innerHTML = PRODUCTS.filter((p) => s.cat === 'all' || p.c === s.cat).map((p) => `<article class="c"><div class="ph"><img src="${pic(p.id)}" alt="" loading="lazy"></div>${D3.includes(p.id) ? `<button class="see" data-d3="${p.id}">${t('see3')}</button>` : ''}<h3><button data-y-p="${p.id}">${esc(name(p))}</button></h3><p>${p.s.length > 1 ? t('from', { s: money(p.s[0][2]) }) : money(p.s[0][2])}${p.v.length > 1 ? `<small>${t('colors', { n: p.v.length })}</small>` : ''}</p></article>`).join('');
+  $$('.c').forEach((c) => io.observe(c)); $$('#chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === s.cat));
+}
+document.addEventListener('y:lang', () => {
+  $('#pick').innerHTML = D3.map((id) => `<button data-id="${id}"><img src="${pic(id)}" alt="">${esc(t('n_' + id))}</button>`).join(''); $('#chips').innerHTML = CATS.map((c) => `<button data-c="${c[0]}">${L(c[1], c[2])}</button>`).join(''); type(); panel(); grid();
+  $('#rib').innerHTML = [['momiq-0', 'adyol-1', 'gul-0'], ['bulut-0', 'gilam-0', 'velvet-0']].map((r) => `<p>${[...r, ...r].map((x) => `<span style="--u:url(../assets/mato3d/${x}.webp)">${esc(t('n_' + x.split('-')[0]))}</span>`).join('')}</p>`).join(''); slide();
+});
+function slide() { const r = $('#rib').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const k = calm ? .5 : 1 - r.bottom / (innerHeight + r.height); $$('#rib p').forEach((p, i) => { p.style.transform = `translateX(${i ? -38 + k * 34 : -k * 34}%)`; }); }
+addEventListener('scroll', slide, { passive: true });
+new IntersectionObserver(([e]) => $('.bagf').classList.toggle('on', !e.isIntersecting)).observe($('.top'));
+const go = (id) => { const w = s.id !== id; s.id = id; s.v = s.z = 0; show(w); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.id && b.closest('#pick')) { go(d.id); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); } else if (d.vv) { s.v = +d.vv; show(); $(`#pan [data-vv="${d.vv}"]`).focus({ preventScroll: true }); } else if (d.zz) { s.z = +d.zz; show(); $(`#pan [data-zz="${d.zz}"]`).focus({ preventScroll: true }); } else if (d.c) { s.cat = d.c; grid(); } else if (d.d3) { go(d.d3); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); }
+  else if (b.id === 'put') Y.add(s.id, s.v, s.z, b); else if (b.id === 'ts') S3?.toss(); else if (b.id === 'tl') S3?.turn(-.5); else if (b.id === 'tr') S3?.turn(.5); });
+Y.start(); show(true);
+import('./sahna.js').then((m) => { S3 = m.sahna($('#c'), calm); show(); }).catch((e) => { console.warn('3D', e); $('#stage').classList.add('no3d'); });
+</script>
+</body></html>

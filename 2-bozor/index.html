@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yaprak Home: pastel, ko‘rpa va gilam, optom va donaga</title>
+<meta name="description" content="Pastel, ko‘rpa, adyol va gilam optom va donaga. Toshkent, Ippodrom, Qoratosh, Chig‘atoy. O‘zbekiston bo‘ylab yetkazib beramiz.">
+<meta property="og:title" content="Yaprak Home"><meta property="og:description" content="Pastel, ko‘rpa va gilam. Optom va donaga"><meta property="og:image" content="https://localconsole.github.io/yapraq/assets/img/share.jpg">
+<meta name="theme-color" content="#0f6b46"><link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/font2/manrope.css"><link rel="stylesheet" href="../assets/asos.css">
+<style>
+:root{--bg:#fff;--fg:#17201b;--mut:#5d6a63;--line:#dfe5e1;--soft:#f1f5f2;--ac:#0f6b46;--acf:#fff;--r:20px;--rs:12px;--rb:12px;--ff:Manrope,system-ui,sans-serif}
+.w{width:min(1320px,100% - 48px);margin-inline:auto}
+.bar{background:var(--soft);font-size:14px}.bar .w{display:flex;gap:26px;align-items:center;min-height:44px}.bar .ic{width:18px;height:18px}.bar span.i{display:flex;gap:8px;align-items:center}.bar [data-slot]{margin-left:auto}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}.top .w{display:flex;align-items:center;gap:22px;min-height:80px}.logo{font-weight:800;font-size:23px;color:var(--ac);letter-spacing:-.03em;white-space:nowrap}
+.find{flex:1;position:relative}.find input{width:100%;height:50px;border:2px solid var(--ac);border-radius:12px;padding:0 16px 0 48px;background:#fff}.find .ic{position:absolute;left:15px;top:14px;color:var(--ac)}
+.tb{display:flex;align-items:center;gap:9px;font-weight:600;min-height:48px;padding:0 10px;border-radius:12px;position:relative}.tb:hover{background:var(--soft)}[data-count]{background:#d8432f;color:#fff;font-size:12.5px;font-weight:700;min-width:21px;height:21px;border-radius:11px;display:inline-grid;place-items:center;padding:0 6px}
+.ban{display:grid;grid-template-columns:2fr 1fr;gap:16px;padding:22px 0 10px}.b1{background:#0d3f45;color:#fff;border-radius:20px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;min-height:370px}.b1>div{padding:42px 12px 42px 42px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}.b1 h1{font-size:clamp(27px,2.75vw,39px);line-height:1.12;font-weight:800;letter-spacing:-.03em}.b1 p{opacity:.9;font-size:18px}.b1 img{width:100%;height:100%;object-fit:cover}.b1 .y-btn{background:#fff;color:#0d3f45}
+.b2{background:#f7e3d4;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;min-height:290px}.b2 b{font-size:25px;line-height:1.18;font-weight:800;letter-spacing:-.02em}.b2 p{color:#5d4636}.b2 img{position:absolute;right:0;bottom:0;width:100%;height:52%;object-fit:cover}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:18px 0 46px}.cats button{background:var(--soft);border-radius:16px;overflow:hidden;font-weight:700;display:grid;border:2px solid transparent}.cats button span{padding:12px 16px 14px}.cats img{width:100%;height:96px;object-fit:cover;transition:transform .4s}.cats button:hover img{transform:scale(1.05)}.cats button[aria-pressed=true]{border-color:var(--ac)}.cats .all{align-content:center;justify-items:center;text-align:center;color:var(--ac)}.cats .all .ic{width:34px;height:34px;margin-top:18px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-bottom:20px}.tools h2{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-right:auto}.tools label{display:flex;align-items:center;gap:10px;color:var(--mut)}.tools select{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;color:var(--fg)}
+.sw{display:flex;background:var(--soft);border-radius:12px;padding:4px}.sw button{min-height:40px;padding:0 16px;border-radius:9px;font-weight:600}.sw [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0002}
+.g{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}.c{display:flex;flex-direction:column;position:relative}.c .ph{border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:var(--soft);position:relative}.c .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.c:hover .ph img{transform:scale(1.03)}.tag{position:absolute;left:10px;top:10px;background:#d8432f;color:#fff;font-weight:700;font-size:14px;border-radius:8px;padding:3px 9px}
+.dots{display:flex;gap:6px;margin:11px 0 7px;min-height:22px;align-items:center;font-size:14px;color:var(--mut);position:relative;z-index:1}.dots button{width:24px;height:24px;border-radius:50%;background:center/cover;border:2px solid #fff;outline:1px solid var(--line)}.dots [aria-pressed=true]{outline:2px solid var(--ac)}
+.c h3{font-size:16px;font-weight:600;line-height:1.3;margin-bottom:6px}.c h3 button::after{content:"";position:absolute;inset:0}.c .p{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:auto}.c .p s{font-size:14px;font-weight:500;color:var(--mut)}.c small{color:var(--mut);font-size:14px;margin-bottom:12px}.c .y-btn{position:relative;z-index:1;min-height:46px;background:var(--soft);color:var(--ac)}.c .y-btn:hover{background:var(--ac);color:#fff;filter:none}
+.none{padding:60px 0;color:var(--mut)}
+.how{margin:72px 0;background:var(--soft);border-radius:24px;padding:44px}.how h2,.con h2{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-bottom:26px}.how ol{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:n}.how li{counter-increment:n;font-weight:600}.how li::before{content:counter(n);display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--ac);color:#fff;font-weight:800;margin-bottom:14px}
+.con{padding-bottom:72px}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cols>div{border:1px solid var(--line);border-radius:20px;padding:24px 26px}.cols h3{font-size:18px;font-weight:800;margin-bottom:10px}.cols li a{padding:9px 0}.cols .ic{color:var(--ac)}.cols li a:hover b{color:var(--ac)}
+footer{background:#11261d;color:#cfddd5;padding:28px 0 34px;font-size:14px}.tab{display:none}
+@media(max-width:1100px){.g{grid-template-columns:repeat(3,1fr)}.cats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.w{width:calc(100% - 28px)}.bar .i:nth-child(2),.top .tb{display:none}.bar .w{justify-content:space-between}.top .w{flex-wrap:wrap;gap:8px 16px;padding:12px 0}.find{flex-basis:100%}.ban{grid-template-columns:1fr;gap:12px;padding-top:14px}.b1{grid-template-columns:1fr;min-height:0}.b1>div{padding:26px 22px}.b1 img{height:220px;order:-1}.b2{padding:24px 22px}
+.cats{display:flex;overflow:auto;gap:10px;margin-inline:-14px;padding:10px 14px 28px;scrollbar-width:none}.cats button{flex:0 0 116px}.cats img{height:78px}.cats button span{padding:9px 12px 11px;font-size:15px}.g{grid-template-columns:1fr 1fr;gap:22px 12px}.c .y-btn{padding:8px 10px;font-size:15px}.c .p{font-size:18px}.dots button:nth-child(n+5){display:none}.tools h2{flex-basis:100%}.how{padding:28px 22px;margin:52px 0}.how ol,.cols{grid-template-columns:1fr;gap:18px}.how li{display:flex;gap:14px;align-items:center}.how li::before{margin:0;flex:none}
+footer{padding-bottom:110px}.tab{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:6;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}.tab>*{display:grid;justify-items:center;gap:2px;font-size:12.5px;font-weight:600;min-height:50px;align-content:center;position:relative;text-align:center}.tab [data-count]{position:absolute;top:0;left:54%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#katalog" data-t="skip"></a>
+<div class="bar"><div class="w"><span class="i"><span data-ic="clock"></span><span data-t="hoursS"></span></span><span class="i"><span data-ic="truck"></span><span data-t="deliv"></span></span><div data-slot="til"></div></div></div>
+<header class="top"><div class="w"><a class="logo" href="#">Yaprak Home</a><div class="find"><span data-ic="find"></span><input id="q" type="search" data-tp="findP"></div><a class="tb" href="#aloqa"><span data-ic="pin"></span><span data-t="shops"></span></a><button class="tb" data-y-cart><span data-ic="bag"></span><span data-t="cart"></span><span data-count></span></button></div></header>
+<main class="w">
+<section class="ban"><div class="b1"><div><h1 data-t="h1"></h1><p data-t="b1p"></p><button class="y-btn" data-y-p="momiq" data-t="b1b"></button></div><img src="../assets/img/momiq-0.webp" width="800" height="800" alt=""></div><div class="b2"><b data-t="b2h"></b><p data-t="b2p"></p><img src="../assets/img/shuba-0.webp" alt=""></div></section>
+<section id="katalog"><div class="cats" id="cats"></div>
+<div class="tools"><h2 id="ch"></h2><div class="sw" id="mode"><button data-m="0" data-t="dona"></button><button data-m="1" data-t="optom"></button></div><label><span data-t="sort"></span><select id="sort"><option value="0" data-t="so0"></option><option value="1" data-t="so1"></option><option value="2" data-t="so2"></option></select></label></div>
+<div class="g" id="g"></div><p class="none" id="none" data-t="none" hidden></p></section>
+<section class="how" id="buyurtma"><h2 data-t="how"></h2><ol data-slot="qadam"></ol></section>
+<section class="con" id="aloqa"><h2 data-t="contact"></h2><div class="cols"><div><h3 data-t="shops"></h3><p data-t="hours"></p><ul data-slot="manzil"></ul></div><div><h3 data-t="call"></h3><ul data-slot="telefon"></ul></div><div><h3 data-t="online"></h3><ul data-slot="aloqa"></ul></div></div></section>
+</main>
+<footer><div class="w" data-t="demo"></div></footer>
+<nav class="tab"><a href="#"><span data-ic="home"></span><span data-t="tHome"></span></a><a href="#katalog"><span data-ic="grid"></span><span data-t="catalog"></span></a><button data-y-cart><span data-ic="bag"></span><span data-t="cart"></span><span data-count></span></button><a href="#aloqa"><span data-ic="tel"></span><span data-t="contact"></span></a></nav>
+<script src="../assets/data.js"></script><script src="../assets/asos.js"></script>
+<script>
+const { $, $$, t, L, esc, ic, pic, money, name, size } = Y; const s = { cat: 'all', q: '', m: 0, sort: 0, v: {} };
+Y.matn({
+  hoursS: ['Har kuni 09:00–22:00', 'Каждый день 09:00–22:00', 'Every day 09:00–22:00'], findP: ['Pastel, ko‘rpa yoki gilam qidiring', 'Найти бельё, одеяло или ковёр', 'Search bedding, duvets or rugs'],
+  b1p: ['Qishki momiq pastel, 280 000 so‘m', 'Зимний мягкий комплект, 280 000 сум', 'Soft winter bedding set, 280 000 UZS'], b1b: ['Ranglarini ko‘rish', 'Смотреть расцветки', 'See the colors'],
+  b2h: ['5 tadan boshlab optom narx', 'Оптовая цена от 5 штук', 'Wholesale price from 5 items'], b2p: ['Tovarlarni aralash olsangiz ham bo‘ladi', 'Можно набрать разные товары', 'You can mix different items'],
+  sort: ['Tartib', 'Сортировка', 'Sort'], so0: ['Odatiy', 'Обычная', 'Default'], so1: ['Avval arzoni', 'Сначала дешевле', 'Cheapest first'], so2: ['Avval qimmati', 'Сначала дороже', 'Priciest first'], tHome: ['Bosh sahifa', 'Главная', 'Home'], online: ['Internetda', 'Онлайн', 'Online'],
+});
+const CP = { pastel: 'momiq-2', korpa: 'velvet-1', adyol: 'adyol-3', gilam: 'gilam-0', yostiq: 'yostiq-0' };
+const card = (p) => { const v = s.v[p.id] || 0, z = p.s[0], pr = money(z[2 + s.m]); return `<article class="c" data-id="${p.id}"><div class="ph"><img src="${pic(p.id, v)}" alt="" loading="lazy">${p.old && !s.m ? `<span class="tag">−${Math.round(100 - z[2] / p.old * 100)}%</span>` : ''}</div>
+  <div class="dots">${p.v.length > 1 ? Y.swatches(p, v, 'data-dot').split('</button>').slice(0, 5).join('</button>') + (p.v.length > 5 ? `</button><span>+${p.v.length - 5}</span>` : '') : ''}</div><h3><button data-y-p="${p.id}" data-v="${v}">${esc(name(p))}</button></h3>
+  <p class="p">${p.s.length > 1 ? t('from', { s: pr }) : pr}${p.old && !s.m ? ` <s>${fmt(p.old)}</s>` : ''}</p><small>${s.m ? t('modeO', { n: CONFIG.optomMin }) : z[3] < z[2] ? t('optL', { n: CONFIG.optomMin, s: money(z[3]) }) : esc(size(p, 0))}</small>
+  <button class="y-btn" ${p.s.length > 1 ? 'data-y-p' : 'data-y-put'}="${p.id}" data-v="${v}">${p.s.length > 1 ? t('size') : t('add')}</button></article>`; };
+function grid() {
+  let a = Y.search(s.q, PRODUCTS.filter((p) => s.cat === 'all' || p.c === s.cat)); if (s.sort) a = [...a].sort((x, y) => (x.s[0][2 + s.m] - y.s[0][2 + s.m]) * (s.sort === 1 ? 1 : -1));
+  $('#g').innerHTML = a.map(card).join(''); $('#none').hidden = !!a.length; const c = CATS.find((x) => x[0] === s.cat); $('#ch').textContent = s.cat === 'all' ? t('catalog') : L(c[1], c[2]);
+  $$('#cats button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === s.cat)); $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.m === s.m));
+}
+document.addEventListener('y:lang', () => { $('#cats').innerHTML = CATS.map((c) => c[0] === 'all' ? `<button class="all" data-c="all">${ic('grid')}<span>${L(c[1], c[2])}</span></button>` : `<button data-c="${c[0]}"><img src="../assets/img/${CP[c[0]]}.webp" alt=""><span>${L(c[1], c[2])}</span></button>`).join(''); grid(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.c) { s.cat = d.c; s.q = $('#q').value = ''; grid(); } else if (d.m) { s.m = +d.m; grid(); } else if (d.dot) { const c = b.closest('.c'), id = c.dataset.id; s.v[id] = +d.dot; c.outerHTML = card(Y.byId(id)); $(`[data-id=${id}] [data-dot="${d.dot}"]`).focus({ preventScroll: true }); } });
+$('#sort').onchange = (e) => { s.sort = +e.target.value; grid(); };
+$('#q').oninput = (e) => { s.q = e.target.value; s.cat = 'all'; grid(); if ($('#katalog').getBoundingClientRect().top > innerHeight * .6) $('#katalog').scrollIntoView(); };
+Y.start();
+</script>
+</body></html>
