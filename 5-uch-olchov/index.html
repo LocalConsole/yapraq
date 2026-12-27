@@ -79,6 +79,6 @@ document.addEventListener('click', (e) => { const b = e.target.closest('button')
   if (d.id && b.closest('#pick')) { go(d.id); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); } else if (d.vv) { s.v = +d.vv; show(); $(`#pan [data-vv="${d.vv}"]`).focus({ preventScroll: true }); } else if (d.zz) { s.z = +d.zz; show(); $(`#pan [data-zz="${d.zz}"]`).focus({ preventScroll: true }); } else if (d.c) { s.cat = d.c; grid(); } else if (d.d3) { go(d.d3); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); }
   else if (b.id === 'put') Y.add(s.id, s.v, s.z, b); else if (b.id === 'ts') S3?.toss(); else if (b.id === 'tl') S3?.turn(-.5); else if (b.id === 'tr') S3?.turn(.5); });
 Y.start(); show(true);
-import('./sahna.js?v=2').then((m) => { S3 = m.sahna($('#c'), calm); show(); }).catch((e) => { console.warn('3D', e); $('#stage').classList.add('no3d'); });
+import('./sahna.js?v=3').then((m) => { S3 = m.sahna($('#c'), calm); show(); }).catch((e) => { console.warn('3D', e); $('#stage').classList.add('no3d'); });
 </script>
 </body></html>

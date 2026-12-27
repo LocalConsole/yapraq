@@ -1,5 +1,5 @@
 // 3D sahna: karavot ustiga mato (verlet), polga gilam (yoyilish). Faqat harakat bo'lganda chizadi.
-import * as THREE from '../assets/three/three.min.js?v=2';
+import * as THREE from '../assets/three/three.min.js?v=3';
 const NX = 38, NZ = 30, W = 2.5, D = 1.9, N = (NX + 1) * (NZ + 1);
 const BED = { x: 0.9, y: 0.15, z: 1.02, cy: 0.42, r: 0.09 }, GAP = 0.018;
 
@@ -14,14 +14,27 @@ export function sahna(canvas, calm) {
   const floor = mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.24 })); floor.rotation.x = -Math.PI / 2; floor.castShadow = false;
 
   const bed = new THREE.Group(); scene.add(bed);
-  const soft = new THREE.MeshStandardMaterial({ color: '#d9ccbd', roughness: 0.95 }), white = new THREE.MeshStandardMaterial({ color: '#f6f2ec', roughness: 0.9 }), wood = new THREE.MeshStandardMaterial({ color: '#6b4a34', roughness: 0.6 });
+  const soft = new THREE.MeshStandardMaterial({ color: '#d9ccbd', roughness: 0.95 }), white = new THREE.MeshStandardMaterial({ color: '#e4ded4', roughness: 0.95 }), wood = new THREE.MeshStandardMaterial({ color: '#6b4a34', roughness: 0.6 });
   mesh(new THREE.RoundedBoxGeometry(1.66, 0.2, 1.92, 4, 0.05), soft, 0, 0.2, 0, bed); mesh(new THREE.RoundedBoxGeometry(1.8, 0.3, 2.04, 6, 0.09), white, 0, BED.cy, 0, bed);
+  // Mato tagidagi qatlam: orada tirqish qolsa, oq matras emas, shu mato ko'rinadi
+  const underM = new THREE.MeshStandardMaterial({ roughness: 0.95 }), under = mesh(new THREE.RoundedBoxGeometry(1.806, 0.306, 1.3, 6, 0.09), underM, 0, BED.cy, 0.373, bed); under.visible = false;
   for (const x of [-0.74, 0.74]) for (const z of [-0.86, 0.86]) mesh(new THREE.CylinderGeometry(0.035, 0.025, 0.12, 16), wood, x, 0.06, z, bed);
   for (let i = 0; i < 7; i++) mesh(new THREE.RoundedBoxGeometry(0.272, 1.08, 0.14, 5, 0.065), soft, (i - 3) * 0.274, 0.66, -1.13, bed);
-  const pg = new THREE.SphereGeometry(1, 40, 28), pp = pg.attributes.position, sq = (v, e) => Math.sign(v) * Math.abs(v) ** e;
-  for (let i = 0; i < pp.count; i++) { const x = pp.getX(i), y = pp.getY(i), z = pp.getZ(i), ex = sq(x, 0.55), ez = sq(z, 0.55); pp.setXYZ(i, ex * 0.4, y * 0.13 * (1 - 0.35 * ex * ex * ez * ez), ez * 0.27); pg.attributes.uv.setXY(i, 0.5 + ex * 0.16, 0.5 - ez * 0.14); }
-  pg.computeVertexNormals(); const pillowM = new THREE.MeshStandardMaterial({ color: '#f6f2ec', roughness: 0.9 });
-  const pillows = [-0.44, 0.44].map((x, i) => { const o = mesh(pg, pillowM, x, 0.7, -0.73, bed); o.rotation.set(0.42, i ? -0.05 : 0.06, 0); return o; });
+  /* Yostiq: ikki varaq, uchli burchaklar, ichkariga tortilgan chetlar, chok va g'ijimlar */
+  const PN = 44, pos = [], uvs = [], idx = [], pw = 0.41, pd = 0.27;
+  const px = (u, v) => pw * u * (1 - 0.075 * (1 - v * v)), pz = (u, v) => pd * v * (1 - 0.085 * (1 - u * u));
+  const puff = (u, v, up) => {
+    const e = Math.max(0, (1 - u * u) * (1 - v * v)), h = e ** 0.45, edge = 1 - Math.min(1, e * 1.6), a = Math.abs(u), b = Math.abs(v);
+    const fold = Math.sin((a - b) * 15 + a * b * 6 + u) * 0.010 * a * b + Math.sin(u * 31 + v * 4) * 0.0045 * b ** 3 + Math.sin(v * 25 - u * 5) * 0.0045 * a ** 3;
+    return up ? h * (0.122 - 0.02 * Math.exp(-(u * u * 5 + (v + 0.1) ** 2 * 7))) + fold * edge * h * 1.9 : -h * 0.055;
+  };
+  for (const up of [1, 0]) { const o = pos.length / 3; for (let j = 0; j <= PN; j++) for (let i = 0; i <= PN; i++) { const q = (k) => Math.sin((k / PN - 0.5) * Math.PI), u = q(i), v = q(j), x = px(u, v), z = pz(u, v); pos.push(x, puff(u, v, up), z); uvs.push(0.5 + x / W, 0.5 - z / D);
+    if (i < PN && j < PN) { const a = o + j * (PN + 1) + i, b = a + 1, c = a + PN + 1, d = c + 1; if (up) idx.push(a, c, b, b, c, d); else idx.push(a, b, c, b, d, c); } } }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); pg.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); pg.setIndex(idx); pg.computeVertexNormals();
+  const rim = []; for (let k = 0; k < 96; k++) { const q = (k / 24) % 4, g = Math.floor(q), f = Math.sin((q - g - 0.5) * Math.PI), [u, v] = [[f, -1], [1, f], [-f, 1], [-1, -f]][g]; if (k % 24) rim.push(new THREE.Vector3(px(u, v), 0, pz(u, v))); }
+  const rimG = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim, true), 180, 0.0048, 6, true);
+  const pillowM = new THREE.MeshStandardMaterial({ color: '#e9e3d9', roughness: 0.95 }), rimM = new THREE.MeshStandardMaterial({ color: '#d5ccbf', roughness: 0.9 });
+  for (const [x, y, z, a, b, c] of [[-0.425, 0.735, -0.8, 0.5, 0.05, 0.015], [0.425, 0.728, -0.79, 0.47, -0.07, -0.02]]) { const o = mesh(pg, pillowM, x, y, z, bed); o.rotation.set(a, b, c); mesh(rimG, rimM, 0, 0, 0, o); }
 
   /* Mato */
   const P = new Float32Array(N * 3), O = new Float32Array(N * 3), id = (i, j) => j * (NX + 1) + i, C = [];
@@ -35,6 +48,10 @@ export function sahna(canvas, calm) {
   const geo = new THREE.PlaneGeometry(W, D, NX, NZ); geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); geo.attributes.position.setUsage(THREE.DynamicDrawUsage);
   const mat = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, roughness: 0.95, sheen: 0.12, sheenRoughness: 0.7, sheenColor: '#ffffff' });
   const cloth = mesh(geo, mat, 0, 0, 0, bed); cloth.frustumCulled = false; cloth.visible = false;
+  // Eski mato yangisi yopilguncha joyida turadi, keyin yonlari tushguncha yangi naqsh bilan yopib turadi
+  const oldG = geo.clone(), oldM = mat.clone(), old = mesh(oldG, oldM, 0, 0, 0, bed); old.frustumCulled = false; old.visible = false;
+  const keep = () => { oldG.attributes.position.array.set(P); oldG.attributes.position.needsUpdate = true; oldG.computeVertexNormals(); oldM.map = mat.map; oldM.bumpMap = mat.bumpMap; oldM.bumpScale = mat.bumpScale; oldM.needsUpdate = true; old.visible = true; };
+  const landed = () => { let m = 0, n = 0; for (let j = 4; j < NZ - 8; j += 3) for (let i = 8; i <= NX - 8; i += 3) { m += P[id(i, j) * 3 + 1]; n++; } return m / n < 0.76; };
   let live = 0; // simulyatsiyaning qolgan qadamlari
   function toss() {
     const w = Math.random() * 6;
@@ -88,8 +105,8 @@ export function sahna(canvas, calm) {
     if (narrow) cam.setViewOffset(w, h, 0, h * 0.05, w, h); else cam.setViewOffset(w, h, -w * 0.15, h * 0.045, w, h); wake();
   }
   function frame(t) {
-    raf = 0; const dt = Math.min((t - last) / 1000, 0.05) || 0.016; last = t; let busy = false;
-    if (live > 0) { acc += dt; let n = 0; while (acc > 1 / 60 && n < 3) { step(); acc -= 1 / 60; n++; live--; } if (n === 3) acc = 0; geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); busy = true; }
+    raf = 0; const dt = Math.max(0.001, Math.min((t - last) / 1000, 0.05)); last = t; let busy = false;
+    if (live > 0) { acc += dt; let n = 0; while (acc > 1 / 60 && n < 3) { step(); acc -= 1 / 60; n++; live--; } if (n === 3) acc = 0; if (old.visible) { if (live < 135) old.visible = false; else if (oldM.map !== mat.map && landed()) { oldM.map = mat.map; oldM.bumpMap = mat.bumpMap; oldM.needsUpdate = true; under.visible = true; } } geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); busy = true; }
     if (mode === 'rug' && rs.k < 1) { rs.k = Math.min(1, rs.k + dt / 1.5); const k = 1 - (1 - rs.k) ** 3; roll(k); busy = true; }
     const f = calm ? 1 : 1 - Math.exp(-dt * 6); if (Math.abs(aim - yaw) > 0.0005 || Math.abs(want - dist) > 0.002) busy = true; yaw += (aim - yaw) * f; dist += (want - dist) * f;
     const el = mode === 'rug' ? 0.72 : 0.42; cam.position.set(look.x + Math.sin(yaw) * Math.cos(el) * dist, look.y + Math.sin(el) * dist, look.z + Math.cos(yaw) * Math.cos(el) * dist); cam.lookAt(look);
@@ -104,12 +121,12 @@ export function sahna(canvas, calm) {
   const settle = () => { while (live > 0) { step(); live--; } geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); };
   return {
     async show(o) { // {kind, url, w, l, v, k, set, fur}; k — naqsh eniga necha marta sig'adi
-      const my = ++tok, t = await tex(o.url); if (my !== tok) return; mode = o.kind; bed.visible = mode === 'bed'; rug.visible = mode === 'rug';
+      const was = mode, my = ++tok, t = await tex(o.url); if (my !== tok) return; mode = o.kind; bed.visible = mode === 'bed'; rug.visible = mode === 'rug';
       if (mode === 'rug') { if (rm.map?.isCanvasTexture) rm.map.dispose(); rm.map = rugTex(t, o.w, o.l, o.v); rm.needsUpdate = true; Object.assign(rs, { w: o.w, l: o.l, k: calm ? 1 : 0 }); roll(rs.k); look.set(0, 0, 0); aim = 0.5; }
-      else { t.repeat.set(o.k, o.k * D / W); t.offset.y = o.k === 1 && !o.gul ? 1 - D / W : 0; mat.map = t; mat.bumpMap = o.fur ? t : null; mat.bumpScale = 5; mat.needsUpdate = true; pillowM.map = o.set ? t : null; pillowM.needsUpdate = true; cloth.visible = true; look.set(0, 0.42, 0.05); aim = 0.62; toss(); if (calm) settle(); }
+      else { const had = cloth.visible && was === 'bed' && !calm; if (had && mat.map !== t) keep(); t.repeat.set(o.k, o.k * D / W); t.offset.y = o.k === 1 && !o.gul ? 1 - D / W : 0; mat.map = t; mat.bumpMap = o.fur ? t : null; mat.bumpScale = 5; mat.needsUpdate = true; pillowM.map = o.set ? t : null; pillowM.color.set(o.set ? '#ffffff' : '#e9e3d9'); pillowM.needsUpdate = true; underM.map = t; underM.needsUpdate = true; under.visible = !(old.visible && oldM.map !== t); cloth.visible = true; look.set(0, 0.42, 0.05); aim = 0.62; toss(); if (calm) settle(); }
       fit(); last = performance.now(); wake();
     },
-    toss() { if (mode === 'rug') rs.k = calm ? 1 : 0; else { toss(); if (calm) settle(); } wake(); },
+    toss() { if (mode === 'rug') rs.k = calm ? 1 : 0; else { if (!calm) keep(); toss(); if (calm) settle(); } wake(); },
     turn(d) { aim = Math.max(-1.35, Math.min(1.35, aim + d)); wake(); },
   };
 }
